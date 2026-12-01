@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İndir | KiraTutanağım</title>
+<meta name="description" content="KiraTutanağım'ı Google Play'den indirin.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://kiratutanagim.com.tr/indir/">
+<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f14" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css?v=20261201">
+<style>
+  /* Sosyal medya bağlantılarının indiği sayfa. Instagram gibi uygulama içi tarayıcılar
+     Play bağlantısını Play Store uygulamasına aktaramadığı için Android'de doğrudan
+     Play Store'u açan bağlantı kullanılır. */
+  .indir { max-width: 30rem; margin: 0 auto; padding: clamp(40px, 9vw, 80px) var(--gutter) 64px; text-align: center; }
+  .indir-simge { width: 96px; height: 96px; border-radius: 22px; box-shadow: var(--shadow); }
+  .indir h1 { margin: 22px 0 10px; font-size: clamp(2rem, 7vw, 2.6rem); letter-spacing: -0.02em; }
+  .indir .lead { margin: 0 auto 30px; color: var(--text-2); max-width: 24em; }
+  .indir .btn { width: 100%; justify-content: center; }
+  .indir-ipucu { margin: 18px 0 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); font-size: 0.95rem; text-align: left; }
+  .indir-ipucu strong { color: var(--accent); }
+  .indir-kopyala { margin-top: 14px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-size: 0.92rem; cursor: pointer; }
+  .indir-kopyala:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .indir-not { margin: 22px 0 0; color: var(--text-2); font-size: 0.9rem; }
+  .indir-not a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/img/icon-192.png" alt="" width="32" height="32">KiraTutanağım</a>
+  </div>
+</header>
+
+<main class="indir">
+  <img class="indir-simge" src="../assets/img/icon-192.png" alt="" width="96" height="96">
+  <h1>KiraTutanağım</h1>
+  <p class="lead">Kiralık evin giriş ve çıkış tutanağı oda oda fotoğraflı, PDF birkaç dakikada hazır.</p>
+
+  <a id="play" class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.kiratutanagim.app"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5Z"/></svg>Google Play'de aç</a>
+
+  <p id="ipucu" class="indir-ipucu" hidden>Play Store açılmazsa sağ üstteki <strong>üç noktaya</strong> dokunup <strong>"Tarayıcıda aç"</strong>ı seçin, sonra düğmeye yeniden basın.</p>
+  <button id="kopyala" class="indir-kopyala" type="button">Bağlantıyı kopyala</button>
+
+  <p id="ios" class="indir-not" hidden>KiraTutanağım şimdilik yalnız Android telefonlarda çalışıyor, iPhone sürümü yakında.</p>
+  <p class="indir-not"><a href="../">Uygulama hakkında bilgi</a></p>
+</main>
+
+<script>
+(function () {
+  var paket = 'com.kiratutanagim.app';
+  var web = 'https://play.google.com/store/apps/details?id=' + paket;
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua);
+  var uygulamaIci = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Line\/|TikTok|musical_ly|Twitter|Snapchat/i.test(ua);
+  var dugme = document.getElementById('play');
+
+  if (android) {
+    // Play Store uygulamasını doğrudan açar. Uygulama yoksa Chrome web sayfasına düşer.
+    var intent = 'intent://details?id=' + paket + '#Intent;scheme=market;package=com.android.vending;S.browser_fallback_url=' + encodeURIComponent(web) + ';end';
+    dugme.href = intent;
+    if (uygulamaIci) {
+      document.getElementById('ipucu').hidden = false;
+    }
+  } else if (ios) {
+    document.getElementById('ios').hidden = false;
+  }
+
+  var kopyala = document.getElementById('kopyala');
+  kopyala.addEventListener('click', function () {
+    var bitti = function () { kopyala.textContent = 'Bağlantı kopyalandı'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(web).then(bitti, function () { window.prompt('Bağlantıyı kopyalayın', web); });
+    } else {
+      window.prompt('Bağlantıyı kopyalayın', web);
+    }
+  });
+})();
+</script>
+</body>
+</html>
