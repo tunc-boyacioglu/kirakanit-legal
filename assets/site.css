@@ -202,6 +202,50 @@ h1, h2, h3 {
   text-transform: uppercase;
 }
 
+/* Yayın duyurusu: başlığın üstünde askılı etiket, Play sayfasına gider.
+   Kesim (clip-path) içteki span'de, dış bağlantı kesilmediği için odak çizgisi ve gölge görünür. */
+.launch-tag {
+  display: inline-block;
+  margin: 0 0 24px 6px;
+  border-radius: 8px;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+  filter: drop-shadow(0 6px 10px rgba(27, 31, 59, 0.22));
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+.launch-tag__body {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 20px 9px 34px;
+  border-radius: 0 8px 8px 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%);
+}
+.launch-tag__body::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.launch-tag:hover { transform: rotate(-1.5deg); }
+.launch-tag:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .launch-tag { transition: none; }
+}
+
 .hero h1 {
   font-size: clamp(2.3rem, 5.4vw, 3.9rem);
   line-height: 1.04;
@@ -573,6 +617,19 @@ h1, h2, h3 {
 .footer-links a:hover { color: var(--text); }
 
 .site-footer p { margin: 0; max-width: 70ch; }
+
+.footer-contact h2 { margin: 6px 0 8px; font-size: 0.95rem; color: var(--text); }
+
+.footer-contact dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 18px; margin: 0; }
+
+.footer-contact dt { color: var(--text-2); }
+
+.footer-contact dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+
+@media (max-width: 560px) {
+  .footer-contact dl { grid-template-columns: 1fr; gap: 0; }
+  .footer-contact dd { margin-bottom: 8px; }
+}
 
 /* Hukuki metin sayfaları */
 .doc { max-width: 760px; padding-block: clamp(40px, 7vw, 80px); }
