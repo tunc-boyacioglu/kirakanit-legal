@@ -1,0 +1,329 @@
+/* Hareketli giriş: sayfa kaydırıldıkça koridorda ilerlenir, fotoğraflar çekilir, imzalar atılır, tutanak oluşur.
+   Renk ve yazı tipleri site.css değişkenlerinden gelir, burada yeni renk tanımlanmaz.
+   Hareket yalnız html.film-hareket varken açılır (betik çalışıyor ve hareket azaltma kapalı). */
+
+.film-sayfa .site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 30;
+  border-bottom: 0;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 94%, transparent) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 60%, transparent 100%);
+}
+
+.film { position: relative; }
+
+.film__sahne {
+  position: relative;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--surface-2) url('kare/poster-yatay.jpg') 55.6% 50% / cover no-repeat;
+}
+
+.film__tuval,
+.film__yikama,
+.film__perde,
+.film__flas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.film__tuval { display: block; transform-origin: 55.6% 46%; }
+
+/* Koyu temada parlak görüntü biraz kısılır, sonda tutanak öne çıksın diye zemin rengiyle yıkanır */
+.film__yikama { background: var(--bg); opacity: 0; }
+
+/* Yazının okunduğu taraf zemin rengine boyanır: açık temada krem, koyu temada lacivert */
+.film__perde {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--bg) 92%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 80%, transparent) 30%,
+    color-mix(in srgb, var(--bg) 30%, transparent) 50%,
+    transparent 64%);
+}
+
+.film__flas { background: #ffffff; opacity: 0; pointer-events: none; z-index: 12; }
+
+/* Metin panelleri: hepsi aynı yerde durur, kaydırmaya göre biri görünür */
+.film__metin {
+  position: absolute;
+  z-index: 10;
+  left: max(var(--gutter), calc((100vw - 1120px) / 2 + var(--gutter)));
+  top: 50%;
+  width: min(35rem, 42vw);
+  transform: translateY(-50%);
+}
+
+/* adım panelleri daha dar: vizör ve tutanak kapının önünde durabilsin */
+.film__metin:not(.film__metin--giris) { width: min(28rem, 36vw); }
+
+.film-hareket .film__metin { opacity: 0; }
+.film-hareket .film__metin--giris { opacity: 1; }
+
+.film__metin h1 {
+  font-size: clamp(2.1rem, 4.3vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+.film__metin h2 {
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.film__metin .eyebrow { margin-bottom: 16px; }
+
+.film__metin .lead,
+.film__metin > p {
+  margin: 18px 0 26px;
+  max-width: 34em;
+  color: var(--text-2);
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+}
+
+.film__metin .note { margin: 16px 0 0; color: var(--text-2); font-size: 0.9rem; }
+
+.film__metin .hero-verify { margin-top: 20px; }
+
+/* Vizör: telefon kamerası gibi çerçeve, çekimden önce oda adı ve canlı saat */
+.vizor {
+  position: absolute;
+  z-index: 8;
+  left: 0;
+  top: 0;
+  width: 300px;
+  height: 225px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.vizor__kose {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 3px solid #ffffff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+
+.vizor__kose--1 { left: 0; top: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 10px; }
+.vizor__kose--2 { right: 0; top: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 10px; }
+.vizor__kose--3 { left: 0; bottom: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 10px; }
+.vizor__kose--4 { right: 0; bottom: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
+
+.vizor__odak {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border: 2px solid var(--seal);
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+.vizor__etiket,
+.vizor__zaman {
+  position: absolute;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-feature-settings: 'tnum' 1;
+}
+
+.vizor__etiket { top: 12px; }
+.vizor__zaman { bottom: 12px; font-weight: 500; }
+.vizor__zaman .icon { width: 14px; height: 14px; }
+
+/* Çekilen fotoğraflar: uygulamanın bastığı damganın aynısıyla, köşede deste olur */
+.deste {
+  position: absolute;
+  z-index: 9;
+  right: max(24px, 4vw);
+  bottom: max(28px, 8vh);
+  width: 200px;
+  height: 150px;
+  pointer-events: none;
+}
+
+.deste__kart {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 4px solid var(--surface);
+  box-shadow: var(--shadow);
+  transform-origin: 0 0;
+  opacity: 0;
+}
+
+.deste__kart canvas { display: block; width: 100%; height: 100%; border-radius: 8px; }
+
+.deste__kart figcaption {
+  position: absolute;
+  inset: auto 4px 4px 4px;
+  padding: 5px 8px 6px;
+  border-radius: 0 0 8px 8px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-family: system-ui, sans-serif;
+  line-height: 1.25;
+  font-feature-settings: 'tnum' 1;
+}
+
+.deste__kart strong { display: block; font-size: 0.74rem; font-weight: 600; }
+.deste__kart span { display: block; font-size: 0.56rem; opacity: 0.95; }
+
+/* İmza kartı: kiracı ve ev sahibi imzası kaydırdıkça çizilir */
+.imza-karti {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  max-width: 400px;
+  padding: 16px 18px 6px;
+  border-radius: 16px;
+  background: #fffdf9;
+  color: #2b241d;
+  box-shadow: var(--shadow), 0 0 0 1px rgba(43, 36, 29, 0.07);
+}
+
+.imza-karti div { border-bottom: 1px solid #dcd2c5; }
+.imza-karti svg { display: block; width: 100%; height: 46px; }
+.imza-karti path { fill: none; stroke: #2b241d; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.imza-karti small { display: block; padding: 4px 0 8px; color: #71675c; font-size: 0.78rem; }
+
+/* Son sahne: tutanak kartı yükselir */
+.film__tutanak {
+  position: absolute;
+  z-index: 11;
+  left: 0;
+  top: 0;
+  width: 340px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.film__tutanak .doc-card { gap: 12px; }
+.film__tutanak .doc-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.film__tutanak .doc-photo canvas { display: block; width: 100%; height: 100%; }
+.film__tutanak .doc-photo span { font-size: 0.5rem; }
+
+.film__ipucu {
+  position: absolute;
+  z-index: 10;
+  left: 50%;
+  bottom: 22px;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  transform: translateX(-50%);
+  color: var(--text-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.film__ipucu::after {
+  content: "";
+  width: 2px;
+  height: 34px;
+  border-radius: 2px;
+  background: linear-gradient(var(--accent), transparent);
+  animation: ipucu 1.8s ease-in-out infinite;
+}
+
+@keyframes ipucu {
+  0% { transform: scaleY(0.2); transform-origin: top; opacity: 0.4; }
+  50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  100% { transform: scaleY(0.2); transform-origin: bottom; opacity: 0.4; }
+}
+
+/* Alçak dizüstü ekranları (1280x720, 1366x768): giriş metni üst şeride taşmasın */
+@media (min-aspect-ratio: 9/10) and (max-height: 820px) {
+  .film__metin h1 { font-size: clamp(2rem, 3.5vw, 2.75rem); }
+  .film__metin h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+  .film__metin .launch-tag { margin-bottom: 16px; }
+  .film__metin .lead, .film__metin > p { margin: 14px 0 20px; font-size: 1rem; line-height: 1.55; }
+  .film__metin--giris .note { display: none; }
+  .film__metin .hero-verify { margin-top: 14px; }
+}
+
+/* Betik yoksa ya da hareket azaltılmışsa: yalnız giriş paneli, sabit görüntü üzerinde */
+html:not(.film-hareket) .film__metin:not(.film__metin--giris),
+html:not(.film-hareket) .vizor,
+html:not(.film-hareket) .deste,
+html:not(.film-hareket) .film__tutanak,
+html:not(.film-hareket) .film__ipucu,
+html:not(.film-hareket) .film__tuval { display: none; }
+
+.film-hareket .film { height: 640vh; }
+.film-hareket .film__sahne { position: sticky; top: 0; }
+
+/* Telefon ve dar dikey ekran: görüntü dikey kesitten gelir, metin altta */
+@media (max-aspect-ratio: 9/10) {
+  .film__sahne { background-image: url('kare/poster-dikey.jpg'); background-position: 50% 50%; }
+  .film__tuval { transform-origin: 50% 46%; }
+
+  .film__perde {
+    background: linear-gradient(0deg,
+      color-mix(in srgb, var(--bg) 96%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 88%, transparent) 34%,
+      color-mix(in srgb, var(--bg) 40%, transparent) 50%,
+      transparent 62%);
+  }
+
+  .film__metin,
+  .film__metin:not(.film__metin--giris) {
+    left: var(--gutter);
+    right: var(--gutter);
+    top: auto;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    width: auto;
+    transform: none;
+  }
+
+  .film__metin h1 { font-size: clamp(1.75rem, 7.4vw, 2.4rem); }
+  .film__metin h2 { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+  .film__metin .eyebrow { margin-bottom: 10px; font-size: 0.74rem; }
+  .film__metin .launch-tag { margin-bottom: 14px; }
+  .film__metin .lead, .film__metin > p { margin: 12px 0 18px; font-size: 0.98rem; line-height: 1.5; }
+  .film__metin--giris .note,
+  .film__metin--giris .hero-verify { display: none; }
+
+  .imza-karti { padding: 12px 14px 4px; gap: 12px; }
+  .imza-karti svg { height: 38px; }
+
+  .deste { right: 14px; bottom: auto; top: 76px; width: 116px; height: 87px; }
+  .deste__kart { border-width: 3px; border-radius: 10px; }
+  .deste__kart figcaption { inset: auto 3px 3px 3px; padding: 3px 6px 4px; }
+  .deste__kart strong { font-size: 0.62rem; }
+  .deste__kart span { display: none; }
+
+  .vizor__kose { width: 26px; height: 26px; }
+  .vizor__etiket, .vizor__zaman { font-size: 0.72rem; }
+
+  .film__tutanak .doc-meta,
+  .film__tutanak .doc-foot { display: none; }
+
+  .film__ipucu { display: none; }
+  .film-hareket .film { height: 580vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film__ipucu::after { animation: none; }
+}

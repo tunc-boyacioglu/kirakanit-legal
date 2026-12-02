@@ -14,14 +14,18 @@
 <meta property="og:url" content="https://kiratutanagim.com.tr/">
 <meta property="og:image" content="https://kiratutanagim.com.tr/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0f14" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f1eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16120e" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/site.css?v=20261201">
+<link rel="stylesheet" href="assets/site.css?v=20261202b">
+<link rel="stylesheet" href="assets/film.css?v=20261202d">
+<link rel="stylesheet" href="assets/ev.css?v=20261202b">
+<script>document.documentElement.classList.add(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'film-sabit' : 'film-hareket');</script>
+<script src="assets/film.js?v=20261202d" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"KiraTutanağım","alternateName":"Kira Tutanağım","url":"https://kiratutanagim.com.tr/","inLanguage":"tr-TR"}</script>
 </head>
-<body>
+<body class="film-sayfa">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -58,9 +62,31 @@
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <div>
+  <section class="film" aria-label="Taşınma günü, adım adım">
+    <div class="film__sahne">
+      <canvas class="film__tuval" aria-hidden="true"></canvas>
+      <div class="film__yikama" aria-hidden="true"></div>
+      <div class="film__perde" aria-hidden="true"></div>
+
+      <div class="vizor" aria-hidden="true">
+        <span class="vizor__kose vizor__kose--1"></span>
+        <span class="vizor__kose vizor__kose--2"></span>
+        <span class="vizor__kose vizor__kose--3"></span>
+        <span class="vizor__kose vizor__kose--4"></span>
+        <span class="vizor__odak"></span>
+        <span class="vizor__etiket">Hol</span>
+        <span class="vizor__zaman"><svg class="icon"><use href="#i-pin"/></svg><span data-saat>20.10.2026 14:32:05</span></span>
+      </div>
+
+      <div class="deste" aria-hidden="true">
+        <figure class="deste__kart"><canvas></canvas><figcaption><strong>Hol</strong><span></span></figcaption></figure>
+        <figure class="deste__kart"><canvas></canvas><figcaption><strong>Hol kapıları</strong><span></span></figcaption></figure>
+        <figure class="deste__kart"><canvas></canvas><figcaption><strong>Giriş kapısı</strong><span></span></figcaption></figure>
+      </div>
+
+      <div class="film__flas" aria-hidden="true"></div>
+
+      <div class="film__metin film__metin--giris">
         <a class="launch-tag" href="https://play.google.com/store/apps/details?id=com.kiratutanagim.app"><span class="launch-tag__body">Şimdi Google Play'de</span></a>
         <h1>Taşınma Tutanağını Hazırla, Evin Durumunu Kayda Geç</h1>
         <p class="lead">Eve girerken ve çıkarken evin durumunu oda oda fotoğrafla. Fotoğraflara çekildiği tarih ve saat, izin verirsen konum da yazılır, birkaç dakikada PDF tutanak hazır olur. Depozito görüşmesinde elinde tarihli fotoğraflar olur.</p>
@@ -75,67 +101,80 @@
         </a>
       </div>
 
-      <div class="hero-visual">
-        <div class="doc-card" role="img" aria-label="Oda fotoğrafları, iki tarafın imzası ve doğrulama kodu olan örnek bir KiraTutanağım tutanağı.">
+      <div class="film__metin">
+        <span class="eyebrow">Giriş günü</span>
+        <h2>Evi oda oda fotoğrafla</h2>
+        <p>Her fotoğrafa çekildiği tarih ve saat, izin verirsen konum da yazılır. Fotoğraflar telefonunda kalır, hiçbir sunucuya gönderilmez.</p>
+      </div>
+
+      <div class="film__metin">
+        <span class="eyebrow">Teslim anı</span>
+        <h2>Not al, iki taraf imzalasın</h2>
+        <p>Hasarları, teslim edilen anahtar sayısını ve sayaç endekslerini yaz. Kiracı ve ev sahibi aynı ekranda imzalar.</p>
+        <div class="imza-karti" aria-hidden="true">
+          <div><svg viewBox="0 0 120 34"><path d="M4 24c10-16 16-18 18-8s6 10 12-2 9-10 10 1 8 7 15-5 9-6 10 3 10 6 18-4 12-4 24-1"/></svg><small>Kiracı</small></div>
+          <div><svg viewBox="0 0 120 34"><path d="M6 20c6 2 14-14 20-12s-4 18 4 16 10-16 18-14-2 14 6 12 12-12 20-10 6 10 14 6 12-6 22-8"/></svg><small>Ev sahibi</small></div>
+        </div>
+      </div>
+
+      <div class="film__metin">
+        <span class="eyebrow">Birkaç dakika sonra</span>
+        <h2>PDF tutanağın hazır</h2>
+        <p>Telefonuna kaydet, WhatsApp ya da e-postayla karşı tarafa gönder. QR kodu okutup PDF dosyasını seçen herkes, dosyanın kayıtlı dosyayla birebir aynı olup olmadığını ve ne zaman kayda alındığını görür.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.kiratutanagim.app"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Google Play'den indir</a>
+        </div>
+        <p class="note">İndirmek ve tutanak hazırlamak ücretsiz, PDF'i paylaşmak tutanak başına tek seferlik ücretli.</p>
+      </div>
+
+      <div class="film__tutanak" aria-hidden="true">
+        <div class="doc-card">
           <div class="doc-head">
             <img src="assets/img/icon-192.png" alt="" width="30" height="30">
-            <div><strong>Taşınma Durum Tutanağı</strong><span>Giriş tutanağı · 20.10.2026</span></div>
+            <div><strong>Taşınma Durum Tutanağı</strong><span>Giriş tutanağı · <time data-bugun>20.10.2026</time></span></div>
           </div>
           <div class="doc-meta">
             <div><span>Adres</span><b>Kadıköy, İstanbul</b></div>
             <div><span>Teslim edilen anahtar</span><b>3 adet</b></div>
           </div>
+          <div class="doc-room">Hol ve giriş kapısı</div>
+          <div class="doc-photos">
+            <div class="doc-photo"><canvas></canvas><span>20.10.2026 14:28</span></div>
+            <div class="doc-photo"><canvas></canvas><span>20.10.2026 14:29</span></div>
+            <div class="doc-photo"><canvas></canvas><span>20.10.2026 14:31</span></div>
+          </div>
           <div class="doc-sign">
-            <div><svg viewBox="0 0 120 34" aria-hidden="true"><path d="M4 24c10-16 16-18 18-8s6 10 12-2 9-10 10 1 8 7 15-5 9-6 10 3 10 6 18-4 12-4 24-1"/></svg><small>Kiracı</small></div>
-            <div><svg viewBox="0 0 120 34" aria-hidden="true"><path d="M6 20c6 2 14-14 20-12s-4 18 4 16 10-16 18-14-2 14 6 12 12-12 20-10 6 10 14 6 12-6 22-8"/></svg><small>Ev sahibi</small></div>
+            <div><svg viewBox="0 0 120 34"><path d="M4 24c10-16 16-18 18-8s6 10 12-2 9-10 10 1 8 7 15-5 9-6 10 3 10 6 18-4 12-4 24-1"/></svg><small>Kiracı</small></div>
+            <div><svg viewBox="0 0 120 34"><path d="M6 20c6 2 14-14 20-12s-4 18 4 16 10-16 18-14-2 14 6 12 12-12 20-10 6 10 14 6 12-6 22-8"/></svg><small>Ev sahibi</small></div>
           </div>
           <div class="doc-foot">
-            <svg class="doc-qr" aria-hidden="true"><use href="#i-qr"/></svg>
+            <svg class="doc-qr"><use href="#i-qr"/></svg>
             <span>Bu PDF dosyasını kontrol edin</span>
           </div>
-          <div class="doc-room">Mutfak ve banyo</div>
-          <div class="doc-photos">
-            <div class="doc-photo"><img src="assets/img/mutfak.jpg" alt="" width="512" height="512"><span>20.10.2026 14:28</span></div>
-            <div class="doc-photo"><img src="assets/img/banyo.jpg" alt="" width="512" height="512"><span>20.10.2026 14:31</span></div>
-          </div>
-        </div>
-        <figure class="stamp-card">
-          <div class="photo">
-            <img src="assets/img/salon.jpg" width="512" height="512" alt="Uygulamayla çekilmiş örnek bir salon fotoğrafı.">
-            <div class="banner"><strong>Salon</strong><span>20.10.2026 14:32:05 · Konum: 40.99030, 29.02850 (±6 m)</span></div>
-          </div>
-        </figure>
-        <div class="float-badge" aria-hidden="true">
-          <span class="float-badge__icon"><svg class="icon"><use href="#i-pin"/></svg></span>
-          <span><strong>Konum ve saat eklendi</strong><small>Kadıköy · 14:32</small></span>
         </div>
       </div>
+
+      <div class="film__ipucu" aria-hidden="true">Kaydır</div>
     </div>
   </section>
 
   <section class="section section-alt">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Çıkışta tahmin yerine tarihli fotoğraflar olsun</h2>
-        <p>Taşınırken evin durumu çoğu zaman yalnızca hafızada kalır. Aylar sonra "bu çizik zaten vardı" demek, elinde kayıt yoksa kanıtlaması zor bir iddia olarak kalır.</p>
+    <div class="wrap ev-iki">
+      <div>
+        <div class="section-head">
+          <h2>Çıkışta tahmin yerine tarihli fotoğraflar olsun</h2>
+          <p>Taşınırken evin durumu çoğu zaman yalnızca hafızada kalır. Aylar sonra "bu çizik zaten vardı" demek, elinde kayıt yoksa kanıtlaması zor bir iddia olarak kalır.</p>
+        </div>
+        <ul class="ev-maddeler">
+          <li><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span><div><h3>Ev, alındığı gibi teslim edilir</h3><p>Türk Borçlar Kanunu'na göre kiracı, evi hangi durumda teslim aldıysa o durumda geri verir (m. 334). Olağan kullanımdan doğan eskimeler bunun dışındadır. Giriş anının kaydı, neyin önceden var olduğunu gösterir.</p></div></li>
+          <li><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg></span><div><h3>Depozito görüşmesi kayda dayanır</h3><p>Giriş ve çıkış fotoğrafları yan yana konduğunda farkları karşılaştırmak kolaylaşır. Konuşmada tahmin yerine tarihli fotoğraflara bakılabilir.</p></div></li>
+          <li><span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg></span><div><h3>Ev sahibini de korur</h3><p>Teslim edilen evin durumu, eşyalar ve sayaç endeksleri kayıt altına alınır. Kiracı döneminde oluşan bir hasarı belgelemek de kolaylaşır.</p></div></li>
+        </ul>
       </div>
-      <ul class="steps">
-        <li class="step">
-          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span>
-          <h3>Ev, alındığı gibi teslim edilir</h3>
-          <p>Türk Borçlar Kanunu'na göre kiracı, evi hangi durumda teslim aldıysa o durumda geri verir (m. 334). Olağan kullanımdan doğan eskimeler bunun dışındadır. Giriş anının kaydı, neyin önceden var olduğunu gösterir.</p>
-        </li>
-        <li class="step">
-          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg></span>
-          <h3>Depozito görüşmesi kayda dayanır</h3>
-          <p>Giriş ve çıkış fotoğrafları yan yana konduğunda farkları karşılaştırmak kolaylaşır. Konuşmada tahmin yerine tarihli fotoğraflara bakılabilir.</p>
-        </li>
-        <li class="step">
-          <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg></span>
-          <h3>Ev sahibini de korur</h3>
-          <p>Teslim edilen evin durumu, eşyalar ve sayaç endeksleri kayıt altına alınır. Kiracı döneminde oluşan bir hasarı belgelemek de kolaylaşır.</p>
-        </li>
-      </ul>
+      <figure class="ev-foto ev-foto--egik">
+        <img src="assets/img/sahne/ayna-konsol.jpg" width="640" height="480" loading="lazy" alt="Örnek fotoğraf: holde ayna, konsol ve vazo, altında uygulamanın bastığı oda adı, tarih ve saat.">
+        <figcaption><strong>Hol</strong><span>20.10.2026 14:32:05 · Konum: 40.99030, 29.02850 (±6&nbsp;m)</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -146,17 +185,40 @@
         <p>Tutanak için hukuk bilgisi ya da hazır bir form gerekmez. Uygulama seni oda oda yönlendirir.</p>
       </div>
       <ol class="steps">
-        <li class="step">
+        <li class="step ev-adim">
+          <div class="ev-adim__gorsel ev-adim__gorsel--foto" aria-hidden="true">
+            <img src="assets/img/sahne/hol.jpg" width="640" height="480" loading="lazy" alt="">
+            <span class="ev-kose ev-kose--1"></span><span class="ev-kose ev-kose--2"></span><span class="ev-kose ev-kose--3"></span><span class="ev-kose ev-kose--4"></span>
+            <span class="ev-damga"><strong>Hol</strong>20.10.2026 14:28:41</span>
+          </div>
           <span class="step-num">1</span>
           <h3>Odaları fotoğrafla</h3>
           <p>Salon, mutfak, banyo, sayaçlar. Her fotoğrafa çekildiği tarih ve saat, izin verirsen konum da yazılır.</p>
         </li>
-        <li class="step">
+        <li class="step ev-adim">
+          <div class="ev-adim__gorsel ev-adim__gorsel--keten" aria-hidden="true">
+            <div class="ev-not">
+              <span>Teslim edilen anahtar <b>3 adet</b></span>
+              <span>Elektrik endeksi <b>04812</b></span>
+              <div class="imza-karti">
+                <div><svg viewBox="0 0 120 34"><path d="M4 24c10-16 16-18 18-8s6 10 12-2 9-10 10 1 8 7 15-5 9-6 10 3 10 6 18-4 12-4 24-1"/></svg><small>Kiracı</small></div>
+                <div><svg viewBox="0 0 120 34"><path d="M6 20c6 2 14-14 20-12s-4 18 4 16 10-16 18-14-2 14 6 12 12-12 20-10 6 10 14 6 12-6 22-8"/></svg><small>Ev sahibi</small></div>
+              </div>
+            </div>
+          </div>
           <span class="step-num">2</span>
           <h3>Not al ve imzala</h3>
           <p>Hasarları, teslim edilen anahtar sayısını ve sayaç endekslerini yaz. Kiracı ve ev sahibi aynı ekranda imzalar.</p>
         </li>
-        <li class="step">
+        <li class="step ev-adim">
+          <div class="ev-adim__gorsel ev-adim__gorsel--keten" aria-hidden="true">
+            <div class="ev-pdf">
+              <div class="ev-pdf__bas"><img src="assets/img/icon-192.png" alt="" width="24" height="24"><span><b>Taşınma Durum Tutanağı</b><i>Giriş tutanağı · PDF</i></span></div>
+              <div class="ev-pdf__fotolar"><img src="assets/img/sahne/hol.jpg" alt="" width="640" height="480" loading="lazy"><img src="assets/img/sahne/giris-kapisi.jpg" alt="" width="640" height="480" loading="lazy"></div>
+              <div class="ev-pdf__imza"><span></span><span></span></div>
+              <div class="ev-pdf__qr"><svg class="icon"><use href="#i-qr"/></svg><span></span></div>
+            </div>
+          </div>
           <span class="step-num">3</span>
           <h3>PDF'i al, paylaş</h3>
           <p>Tutanak tek dokunuşla PDF olur. Telefonuna kaydeder, WhatsApp ya da e-postayla karşı tarafa gönderirsin. PDF tutanak başına tek seferlik ücretlidir, tutarı ödemeden önce görürsün.</p>
@@ -262,7 +324,7 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="cta-band">
+      <div class="cta-band ev-kapi">
         <div>
           <h2>Şimdi Google Play'de</h2>
           <p>Android telefonuna indir, bir sonraki teslimde tutanağını birkaç dakikada hazırla. İndirmek ve tutanak hazırlamak ücretsiz, PDF'i paylaşmak tutanak başına tek seferlik ücretli.</p>
@@ -295,6 +357,7 @@
       </dl>
     </section>
     <p>KiraTutanağım hukuki danışmanlık hizmeti değildir. Tutanak bir uyuşmazlıkta delil olarak sunulabilir, ne ölçüde dikkate alınacağını hakim takdir eder. Sözleşme ve ihtarname metinleri genel şablondur.</p>
+    <p>Ana sayfadaki ev görüntüleri temsilidir ve yapay zeka ile üretilmiştir.</p>
     <p>© 2026 KiraTutanağım. Bağımsız bir geliştirici projesidir.</p>
   </div>
 </footer>
