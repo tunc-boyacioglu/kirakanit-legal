@@ -1,0 +1,182 @@
+/* Ana sayfada filmin altındaki bölümler: filmdeki evin malzemeleriyle (duvar, keten, meşe, bitki).
+   Fotoğraflar holdeki filmden alınmış karelerdir. Renkler site.css değişkenlerinden gelir. */
+
+/* Damgalı fotoğraf baskısı: kağıt kenarlı, uygulamanın bastığı şeritle */
+.ev-foto {
+  position: relative;
+  margin: 0;
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+.ev-foto img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.ev-foto figcaption,
+.ev-damga {
+  position: absolute;
+  padding: 8px 12px 9px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-family: system-ui, sans-serif;
+  line-height: 1.3;
+  font-feature-settings: 'tnum' 1;
+}
+
+.ev-foto figcaption { inset: auto 8px 8px 8px; border-radius: 0 0 12px 12px; }
+.ev-foto figcaption strong { display: block; font-size: 0.92rem; font-weight: 600; }
+.ev-foto figcaption span { display: block; font-size: 0.72rem; opacity: 0.95; }
+
+.ev-foto--egik { transform: rotate(2deg); }
+
+/* Sorun bölümü: metin solda, holden fotoğraf sağda */
+.ev-iki {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 84px);
+}
+
+.ev-maddeler { display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.ev-maddeler li { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
+.ev-maddeler h3 { margin-bottom: 4px; font-size: 1.12rem; letter-spacing: -0.01em; }
+.ev-maddeler p { margin: 0; color: var(--text-2); }
+
+@media (max-width: 860px) {
+  .ev-iki { grid-template-columns: 1fr; }
+  .ev-foto--egik { max-width: 520px; transform: rotate(1.2deg); }
+}
+
+/* Üç adım: her kartın üstünde o adımın görseli */
+.ev-adim { display: grid; align-content: start; }
+
+.ev-adim__gorsel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin: -8px -6px 22px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.ev-adim__gorsel--foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ev-adim__gorsel--keten { background: var(--surface-2); }
+
+/* vizör köşeleri, filmdeki kamerayla aynı */
+.ev-kose {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #ffffff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.35));
+}
+.ev-kose--1 { left: 12px; top: 12px; border-right: 0; border-bottom: 0; border-top-left-radius: 7px; }
+.ev-kose--2 { right: 12px; top: 12px; border-left: 0; border-bottom: 0; border-top-right-radius: 7px; }
+.ev-kose--3 { left: 12px; bottom: 54px; border-right: 0; border-top: 0; border-bottom-left-radius: 7px; }
+.ev-kose--4 { right: 12px; bottom: 54px; border-left: 0; border-top: 0; border-bottom-right-radius: 7px; }
+
+.ev-damga { inset: auto 0 0 0; font-size: 0.68rem; }
+.ev-damga strong { display: block; font-size: 0.82rem; font-weight: 600; }
+
+/* 2. adım: not satırları ve imzalar, kağıt üstünde */
+.ev-not { display: grid; gap: 8px; width: 84%; }
+
+.ev-not > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #fffdf9;
+  color: #2b241d;
+  font-size: 0.8rem;
+  box-shadow: 0 1px 2px rgba(43, 36, 29, 0.1);
+}
+
+.ev-not > span b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ev-not .imza-karti { max-width: none; gap: 10px; padding: 10px 12px 2px; border-radius: 12px; }
+.ev-not .imza-karti svg { height: 32px; }
+.ev-not .imza-karti small { padding: 2px 0 6px; font-size: 0.7rem; }
+
+/* 3. adım: küçük PDF sayfası */
+.ev-pdf {
+  position: absolute;
+  top: 7%;
+  bottom: 7%;
+  left: 50%;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 7px;
+  aspect-ratio: 1 / 1.414;
+  padding: 9px 9px 8px;
+  border-radius: 6px;
+  background: #fffdf9;
+  color: #2b241d;
+  box-shadow: var(--shadow), 0 0 0 1px rgba(43, 36, 29, 0.07);
+  transform: translateX(-50%) rotate(-2.5deg);
+}
+
+.ev-pdf__bas { display: flex; align-items: center; gap: 6px; padding-bottom: 5px; border-bottom: 1px solid #ebe3d8; }
+.ev-pdf__bas img { width: 16px; height: 16px; border-radius: 4px; }
+.ev-pdf__bas span { display: grid; line-height: 1.15; }
+.ev-pdf__bas b { font-family: var(--font-heading); font-size: 0.5rem; }
+.ev-pdf__bas i { color: #71675c; font-size: 0.42rem; font-style: normal; }
+
+.ev-pdf__fotolar { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.ev-pdf__fotolar img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; }
+
+.ev-pdf__imza { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-top: 8px; }
+.ev-pdf__imza span { height: 12px; border-bottom: 1px solid #cfc4b6; background: linear-gradient(170deg, transparent 45%, #2b241d 46% 52%, transparent 53%) left 20% bottom 3px / 60% 8px no-repeat; }
+
+.ev-pdf__qr { display: flex; align-items: end; justify-content: space-between; gap: 6px; }
+.ev-pdf__qr .icon { width: 18px; height: 18px; color: #2b241d; }
+.ev-pdf__qr span { flex: 1; height: 3px; margin-bottom: 4px; border-radius: 2px; background: #e6ddd1; }
+
+/* Kapanış: holün sonundaki kapının önünde */
+.ev-kapi {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 32rem);
+  align-content: center;
+  min-height: clamp(320px, 36vw, 440px);
+  background: var(--surface-2) url('img/sahne/kapi-genis.jpg') 78% 46% / cover no-repeat;
+}
+
+.ev-kapi::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--bg) 95%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 82%, transparent) 40%,
+    color-mix(in srgb, var(--bg) 20%, transparent) 64%,
+    transparent 80%);
+}
+
+.ev-kapi .btn { justify-self: start; }
+
+@media (max-width: 760px) {
+  .ev-kapi {
+    align-content: end;
+    min-height: 480px;
+    background-position: 64% 40%;
+  }
+
+  .ev-kapi::before {
+    background: linear-gradient(0deg,
+      color-mix(in srgb, var(--bg) 96%, transparent) 0%,
+      color-mix(in srgb, var(--bg) 88%, transparent) 50%,
+      color-mix(in srgb, var(--bg) 25%, transparent) 78%,
+      transparent 100%);
+  }
+}
